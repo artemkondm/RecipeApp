@@ -12,6 +12,7 @@ public class Recipe
     public int UserId { get; set; }
     public Category Category { get; set; } = null!;
     public int CategoryId { get; set; }
+    public DateTime DateCreated { get; set; }
     public ICollection<RecipeIngredient> Ingredients { get; set; } = new List<RecipeIngredient>();
     public ICollection<RecipeStep> Steps { get; set; } = new List<RecipeStep>();
     public ICollection<Favorite> Favorites { get; set; } = new List<Favorite>();

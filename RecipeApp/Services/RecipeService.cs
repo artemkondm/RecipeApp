@@ -1,0 +1,168 @@
+using RecipeApp.Data;
+using RecipeApp.DTOs.Recipes;
+using RecipeApp.Models;
+using RecipeApp.Repositories.Interfaces;
+using RecipeApp.Services.Interfaces;
+
+namespace RecipeApp.Services;
+
+public class RecipeService : IRecipeService
+{
+    private readonly IRecipeRepository _recipeRepository;
+    private readonly ICategoryRepository _categoryRepository;
+
+    public RecipeService(
+        IRecipeRepository recipeRepository,
+        ICategoryRepository categoryRepository
+    )
+    {
+        _recipeRepository = recipeRepository;
+        _categoryRepository = categoryRepository;
+    }
+
+    public async Task<List<RecipeResponse>> GetAllAsync(string? search, int? categoryId)
+    {
+        var recipes = await _recipeRepository.GetAllAsync(search, categoryId);
+        return recipes.Select(MapToResponse).ToList();
+    }
+
+    public async Task<RecipeResponse> GetByIdAsync(int id)
+    {
+        var recipe = await _recipeRepository.GetByIdAsync(id);
+        
+        return recipe == null ? null: MapToResponse(recipe);
+    }
+    
+        public async Task<RecipeResponse> CreateAsync(
+        CreateRecipeRequest request,
+        int userId)
+    {
+        var category = await _categoryRepository.GetByIdAsync(
+            request.CategoryId);
+
+        if (category == null)
+            throw new ArgumentException("Category not found.");
+
+        var recipe = new Recipe
+        {
+            Title = request.Title.Trim(),
+            Description = request.Description.Trim(),
+            CookingTime = request.CookingTime,
+            Servings = request.Servings,
+            CategoryId = request.CategoryId,
+            UserId = userId,
+            DateCreated = DateTime.UtcNow,
+
+            Ingredients = request.Ingredients.Select(i =>
+                new RecipeIngredient
+                {
+                    Name = i.Name.Trim(),
+                    Quantity = i.Quantity,
+                    Unit = i.Unit.Trim()
+                }).ToList(),
+
+            Steps = request.Steps.Select((step, index) =>
+                new RecipeStep
+                {
+                    Description = step.Trim(),
+                    StepNumber = index + 1
+                }).ToList()
+        };
+
+        await _recipeRepository.AddAsync(recipe);
+
+        var createdRecipe = await _recipeRepository.GetByIdAsync(recipe.Id);
+
+        return MapToResponse(createdRecipe!);
+    }
+
+    public async Task<RecipeResponse?> UpdateAsync(
+        int id,
+        UpdateRecipeRequest request)
+    {
+        var recipe = await _recipeRepository.GetByIdAsync(id);
+
+        if (recipe == null)
+            return null;
+
+        var category = await _categoryRepository.GetByIdAsync(
+            request.CategoryId);
+
+        if (category == null)
+            throw new ArgumentException("Category not found.");
+
+        recipe.Title = request.Title.Trim();
+        recipe.Description = request.Description.Trim();
+        recipe.CookingTime = request.CookingTime;
+        recipe.Servings = request.Servings;
+        recipe.CategoryId = request.CategoryId;
+
+        recipe.Ingredients.Clear();
+
+        foreach (var ingredient in request.Ingredients)
+        {
+            recipe.Ingredients.Add(new RecipeIngredient
+            {
+                Name = ingredient.Name.Trim(),
+                Quantity = ingredient.Quantity,
+                Unit = ingredient.Unit.Trim()
+            });
+        }
+
+        recipe.Steps.Clear();
+
+        for (int i = 0; i < request.Steps.Count; i++)
+        {
+            recipe.Steps.Add(new RecipeStep
+            {
+                Description = request.Steps[i].Trim(),
+                StepNumber = i + 1
+            });
+        }
+
+        await _recipeRepository.UpdateAsync(recipe);
+
+        return MapToResponse(recipe);
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var recipe = await _recipeRepository.GetByIdAsync(id);
+
+        if (recipe == null)
+            return false;
+
+        await _recipeRepository.DeleteAsync(recipe);
+
+        return true;
+    }
+
+    private static RecipeResponse MapToResponse(Recipe recipe)
+    {
+        return new RecipeResponse
+        {
+            Id = recipe.Id,
+            Title = recipe.Title,
+            Description = recipe.Description,
+            Image = recipe.Image,
+            CookingTime = recipe.CookingTime,
+            Servings = recipe.Servings,
+            DateCreated = recipe.DateCreated,
+            AuthorName = recipe.User.Name,
+            CategoryName = recipe.Category.Name,
+
+            Ingredients = recipe.Ingredients.Select(i =>
+                new IngredientRequest
+                {
+                    Name = i.Name,
+                    Quantity = i.Quantity,
+                    Unit = i.Unit
+                }).ToList(),
+
+            Steps = recipe.Steps
+                .OrderBy(s => s.StepNumber)
+                .Select(s => s.Description)
+                .ToList()
+        };
+    }
+}

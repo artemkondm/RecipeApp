@@ -9,34 +9,48 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="32d819b5-7d6a-4720-ab38-a1e97c8e5041" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/.idea.ReceiptApp/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp.sln" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Data/ApplicationDbContext.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Models/Category.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Models/Favorite.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Models/Recipe.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Models/RecipeIngredient.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Models/RecipeStep.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Models/User.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Program.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Properties/launchSettings.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/RecipeApp.csproj" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/RecipeApp.http" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/appsettings.Development.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/appsettings.json" afterDir="false" />
+    <list default="true" id="32d819b5-7d6a-4720-ab38-a1e97c8e5041" name="Changes" comment="added authentification">
+      <change afterPath="$PROJECT_DIR$/RecipeApp/Controllers/RecipesController.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RecipeApp/DTOs/Recipes/CreateRecipeRequest.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RecipeApp/DTOs/Recipes/IngredientRequest.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RecipeApp/DTOs/Recipes/RecipeResponse.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RecipeApp/DTOs/Recipes/UpdateRecipeRequest.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RecipeApp/Repositories/CategoryRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RecipeApp/Repositories/Interfaces/ICategoryRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RecipeApp/Repositories/Interfaces/IRecipeRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RecipeApp/Repositories/RecipeRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RecipeApp/Services/Interfaces/IRecipeService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RecipeApp/Services/RecipeService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.ReceiptApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ReceiptApp/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RecipeApp/Data/ApplicationDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RecipeApp/Data/ApplicationDbContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RecipeApp/Models/Recipe.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RecipeApp/Models/Recipe.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RecipeApp/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RecipeApp/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RecipeApp/RecipeApp.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/RecipeApp/RecipeApp.csproj" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="DpaMonitoringSettings">
+    <option name="firstShow" value="false" />
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "artemkondm"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/artemkondm/RecipeApp.git",
+    "accountId": "c50e6444-2bb4-4728-a48c-c0df0285626c"
+  }
+}]]></component>
+  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo"><![CDATA[{
   "associatedIndex": 3
 }]]></component>
@@ -48,6 +62,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    ".NET Launch Settings Profile.ReceiptApp: http.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "master",
@@ -58,6 +73,11 @@
     "nodejs_package_manager_path": "npm",
     "settings.editor.selected.configurable": "preferences.lookFeel",
     "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "postgresql"
+    ]
   }
 }]]></component>
   <component name="RunManager" selected=".NET Launch Settings Profile.ReceiptApp: http">
@@ -149,15 +169,36 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1796899834959</updated>
-      <workItem from="1796899836142" duration="2303000" />
+      <workItem from="1796899836142" duration="9389000" />
     </task>
+    <task id="LOCAL-00001" summary="Created models">
+      <option name="closed" value="true" />
+      <created>1796902256416</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796902256416</updated>
+    </task>
+    <task id="LOCAL-00002" summary="added authentification">
+      <option name="closed" value="true" />
+      <created>1796905459679</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796905459679</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+    <MESSAGE value="Created models" />
+    <MESSAGE value="added authentification" />
+    <option name="LAST_COMMIT_MESSAGE" value="added authentification" />
   </component>
 </project>
