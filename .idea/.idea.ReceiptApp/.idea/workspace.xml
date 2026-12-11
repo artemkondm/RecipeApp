@@ -9,24 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="32d819b5-7d6a-4720-ab38-a1e97c8e5041" name="Changes" comment="added authentification">
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Controllers/RecipesController.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/DTOs/Recipes/CreateRecipeRequest.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/DTOs/Recipes/IngredientRequest.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/DTOs/Recipes/RecipeResponse.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/DTOs/Recipes/UpdateRecipeRequest.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Repositories/CategoryRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Repositories/Interfaces/ICategoryRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Repositories/Interfaces/IRecipeRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Repositories/RecipeRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Services/Interfaces/IRecipeService.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/RecipeApp/Services/RecipeService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.ReceiptApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ReceiptApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RecipeApp/Data/ApplicationDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RecipeApp/Data/ApplicationDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RecipeApp/Models/Recipe.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RecipeApp/Models/Recipe.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RecipeApp/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RecipeApp/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RecipeApp/RecipeApp.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/RecipeApp/RecipeApp.csproj" afterDir="false" />
-    </list>
+    <list default="true" id="32d819b5-7d6a-4720-ab38-a1e97c8e5041" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -169,7 +152,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1796899834959</updated>
-      <workItem from="1796899836142" duration="9389000" />
+      <workItem from="1796899836142" duration="10163000" />
     </task>
     <task id="LOCAL-00001" summary="Created models">
       <option name="closed" value="true" />
@@ -187,7 +170,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796905459679</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="added recipes logic">
+      <option name="closed" value="true" />
+      <created>1796913054307</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1796913054307</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -199,6 +190,7 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Created models" />
     <MESSAGE value="added authentification" />
-    <option name="LAST_COMMIT_MESSAGE" value="added authentification" />
+    <MESSAGE value="added recipes logic" />
+    <option name="LAST_COMMIT_MESSAGE" value="added recipes logic" />
   </component>
 </project>
