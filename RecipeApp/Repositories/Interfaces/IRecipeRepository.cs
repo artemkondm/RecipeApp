@@ -13,4 +13,6 @@ public interface IRecipeRepository
     Task UpdateAsync(Recipe recipe);
 
     Task DeleteAsync(Recipe recipe);
+    
+    Task<List<Recipe>> GetByUserIdAsync(int userId);
 }

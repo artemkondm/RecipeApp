@@ -63,4 +63,17 @@ public class RecipeRepository : IRecipeRepository
         _context.Recipes.Remove(recipe);
         await _context.SaveChangesAsync();
     }
+    
+    public async Task<List<Recipe>> GetByUserIdAsync(int userId)
+    {
+        return await _context.Recipes
+            .AsNoTracking()
+            .Include(r => r.User)
+            .Include(r => r.Category)
+            .Include(r => r.Ingredients)
+            .Include(r => r.Steps)
+            .Where(r => r.UserId == userId)
+            .OrderByDescending(r => r.DateCreated)
+            .ToListAsync();
+    }
 }

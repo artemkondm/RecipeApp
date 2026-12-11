@@ -165,4 +165,10 @@ public class RecipeService : IRecipeService
                 .ToList()
         };
     }
+    
+    public async Task<List<RecipeResponse>> GetMyRecipesAsync(int userId)
+    {
+        var recipes = await _recipeRepository.GetByUserIdAsync(userId);
+        return recipes.Select(MapToResponse).ToList();
+    }
 }
