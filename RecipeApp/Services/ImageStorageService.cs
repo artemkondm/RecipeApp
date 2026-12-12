@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using RecipeApp.Repositories.Interfaces;
 using RecipeApp.Services.Interfaces;
 
 namespace RecipeApp.Services;
@@ -6,12 +7,14 @@ namespace RecipeApp.Services;
 public class ImageStorageService : IImageStorageService
 {
     private readonly IWebHostEnvironment _environment;
+    private readonly IRecipeRepository _recipeRepository;
 
     private const long MaxFileSize = 5 * 1024 * 1024;
 
-    public ImageStorageService(IWebHostEnvironment environment)
+    public ImageStorageService(IWebHostEnvironment environment, IRecipeRepository recipeRepository)
     {
         _environment = environment;
+        _recipeRepository = recipeRepository;
     }
 
     public async Task<string> SaveAsync(IFormFile file)
@@ -49,6 +52,26 @@ public class ImageStorageService : IImageStorageService
         }
 
         throw new ArgumentException("Неподдерживаемый тип файла.");
+    }
+    
+    public async Task<bool> DeleteImageAsync(
+        int recipeId,
+        int userId,
+        bool isAdmin)
+    {
+        var recipe = await _recipeRepository.GetByIdAsync(recipeId);
+
+        if (recipe == null)
+            return false;
+
+        if (!isAdmin && recipe.UserId != userId)
+            return false;
+
+        recipe.Image = null;
+
+        await _recipeRepository.UpdateAsync(recipe);
+
+        return true;
     }
 
 }
