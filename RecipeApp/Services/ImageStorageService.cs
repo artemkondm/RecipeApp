@@ -1,0 +1,54 @@
+using System.Text.RegularExpressions;
+using RecipeApp.Services.Interfaces;
+
+namespace RecipeApp.Services;
+
+public class ImageStorageService : IImageStorageService
+{
+    private readonly IWebHostEnvironment _environment;
+
+    private const long MaxFileSize = 5 * 1024 * 1024;
+
+    public ImageStorageService(IWebHostEnvironment environment)
+    {
+        _environment = environment;
+    }
+
+    public async Task<string> SaveAsync(IFormFile file)
+    {
+        if (file.Length == 0)
+            throw new ArgumentException("Файл пустой.");
+
+        if (file.Length > MaxFileSize)
+            throw new ArgumentException("Размер изображения не должен превышать 5 МБ.");
+
+        var extension = await GetImageExtensionAsync(file);
+        var fileName = $"{Guid.NewGuid()}{extension}";
+        var imagesDirectory = Path.Combine(
+            _environment.WebRootPath ?? Path.Combine(_environment.ContentRootPath, "wwwroot"),
+            "images"
+        );
+
+        Directory.CreateDirectory(imagesDirectory);
+
+        var filePath = Path.Combine(imagesDirectory, fileName);
+        await using var stream = new FileStream(filePath, FileMode.Create);
+
+        await file.CopyToAsync(stream);
+
+        return $"/images/{fileName}";
+    }
+
+    private async Task<string> GetImageExtensionAsync(IFormFile file)
+    {
+        var pattern = @"\.(jpe?g|png)\z";
+        var match = Regex.Match(file.FileName, pattern);
+        if (match.Success)
+        {
+            return match.Groups[1].Value.ToLower();
+        }
+
+        throw new ArgumentException("Неподдерживаемый тип файла.");
+    }
+
+}

@@ -21,4 +21,6 @@ public interface IRecipeService
     Task<bool> DeleteAsync(int id);
     
     Task<List<RecipeResponse>> GetMyRecipesAsync(int userId);
+    
+    Task<bool> UpdateImageAsync(int recipeId, int userId, bool isAdmin, string imagePath);
 }

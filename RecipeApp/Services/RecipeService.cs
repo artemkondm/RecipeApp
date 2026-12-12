@@ -171,4 +171,18 @@ public class RecipeService : IRecipeService
         var recipes = await _recipeRepository.GetByUserIdAsync(userId);
         return recipes.Select(MapToResponse).ToList();
     }
+    
+    public async Task<bool> UpdateImageAsync(int recipeId, int userId,
+        bool isAdmin, string imagePath)
+    {
+        var recipe = await _recipeRepository.GetByIdAsync(recipeId);
+        if (recipe == null)
+            return false;
+        if (!isAdmin && recipe.UserId != userId)
+            return false;
+
+        recipe.Image = imagePath;
+        await _recipeRepository.UpdateAsync(recipe);
+        return true;
+    }
 }
