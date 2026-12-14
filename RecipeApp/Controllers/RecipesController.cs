@@ -40,7 +40,7 @@ public class RecipesController : ControllerBase
     
     [Authorize]
     [HttpPost]
-    public async Task<IActionResult> Create(CreateRecipeRequest request)
+    public async Task<IActionResult> Create([FromForm] CreateRecipeRequest request)
     {
         var userId = int.Parse(
             User.FindFirstValue(ClaimTypes.NameIdentifier)!

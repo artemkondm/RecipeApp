@@ -10,14 +10,17 @@ public class RecipeService : IRecipeService
 {
     private readonly IRecipeRepository _recipeRepository;
     private readonly ICategoryRepository _categoryRepository;
+    private readonly IImageStorageService _imageStorageService;
 
     public RecipeService(
         IRecipeRepository recipeRepository,
-        ICategoryRepository categoryRepository
+        ICategoryRepository categoryRepository,
+        IImageStorageService imageStorageService
     )
     {
         _recipeRepository = recipeRepository;
         _categoryRepository = categoryRepository;
+        _imageStorageService = imageStorageService;
     }
 
     public async Task<List<RecipeResponse>> GetAllAsync(string? search, int? categoryId)
@@ -33,7 +36,7 @@ public class RecipeService : IRecipeService
         return recipe == null ? null: MapToResponse(recipe);
     }
     
-        public async Task<RecipeResponse> CreateAsync(
+    public async Task<RecipeResponse> CreateAsync(
         CreateRecipeRequest request,
         int userId)
     {
@@ -52,22 +55,27 @@ public class RecipeService : IRecipeService
             CategoryId = request.CategoryId,
             UserId = userId,
             DateCreated = DateTime.UtcNow,
-
-            Ingredients = request.Ingredients.Select(i =>
-                new RecipeIngredient
+            Image = request.Image != null ? await _imageStorageService.SaveAsync(request.Image) : null,
+            };
+        
+        recipe.Ingredients = request.Ingredients.Select(i =>
+            new RecipeIngredient
+            {
+                Name = i.Name.Trim(),
+                Quantity = i.Quantity,
+                Unit = i.Unit.Trim()
+            }).ToList();
+            
+            for (int i = 0; i < request.Steps.Count; i++){
+                var step = request.Steps[i];
+                var recipeStep = new RecipeStep
                 {
-                    Name = i.Name.Trim(),
-                    Quantity = i.Quantity,
-                    Unit = i.Unit.Trim()
-                }).ToList(),
-
-            Steps = request.Steps.Select((step, index) =>
-                new RecipeStep
-                {
-                    Description = step.Trim(),
-                    StepNumber = index + 1
-                }).ToList()
-        };
+                    Description = step.Description.Trim(),
+                    StepNumber = i + 1,
+                    Image = step.Image != null ? await _imageStorageService.SaveAsync(step.Image) : null
+                };
+                recipe.Steps.Add(recipeStep);
+            }
 
         await _recipeRepository.AddAsync(recipe);
 

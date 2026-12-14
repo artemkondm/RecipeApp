@@ -6,7 +6,7 @@ using RecipeApp.Services.Interfaces;
 namespace RecipeApp.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/recipes/{recipeId:int}/image")]
 [Authorize]
 public class ImagesController : ControllerBase
 {

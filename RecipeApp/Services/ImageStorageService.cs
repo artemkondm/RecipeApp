@@ -26,7 +26,7 @@ public class ImageStorageService : IImageStorageService
             throw new ArgumentException("Размер изображения не должен превышать 5 МБ.");
 
         var extension = await GetImageExtensionAsync(file);
-        var fileName = $"{Guid.NewGuid()}{extension}";
+        var fileName = $"{Guid.NewGuid()}.{extension}";
         var imagesDirectory = Path.Combine(
             _environment.WebRootPath ?? Path.Combine(_environment.ContentRootPath, "wwwroot"),
             "images"
