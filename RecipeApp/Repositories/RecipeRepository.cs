@@ -44,6 +44,7 @@ public class RecipeRepository : IRecipeRepository
             .Include(r => r.User)
             .Include(r => r.Ingredients)
             .Include(r => r.Steps)
+            .Include(r => r.Favorites)
             .FirstOrDefaultAsync();
     }
     
@@ -74,6 +75,18 @@ public class RecipeRepository : IRecipeRepository
             .Include(r => r.Steps)
             .Where(r => r.UserId == userId)
             .OrderByDescending(r => r.DateCreated)
+            .ToListAsync();
+    }
+    
+    public async Task<List<Recipe>> GetAllForAdminAsync()
+    {
+        return await _context.Recipes
+            .Include(r => r.User)
+            .Include(r => r.Category)
+            .Include(r => r.Ingredients)
+            .Include(r => r.Steps)
+            .OrderByDescending(r => r.DateCreated)
+            .AsNoTracking()
             .ToListAsync();
     }
 }

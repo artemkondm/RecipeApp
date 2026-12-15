@@ -122,4 +122,25 @@ public class AdminController : ControllerBase
             return BadRequest(new { message = ex.Message });
         }
     }
+    
+    [HttpGet("recipes")]
+    public async Task<IActionResult> GetRecipes()
+    {
+        var recipes = await _adminService.GetRecipesAsync();
+        return Ok(recipes);
+    }
+
+    [HttpDelete("recipes/{id:int}")]
+    public async Task<IActionResult> DeleteRecipe(int id)
+    {
+        try
+        {
+            await _adminService.DeleteRecipeAsync(id);
+            return Ok(new { message = "Рецепт удалён." });
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+    }
 }

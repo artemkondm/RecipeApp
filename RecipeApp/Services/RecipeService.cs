@@ -160,7 +160,7 @@ public class RecipeService : IRecipeService
             CategoryName = recipe.Category.Name,
 
             Ingredients = recipe.Ingredients.Select(i =>
-                new IngredientRequest
+                new RecipeIngredientResponse()
                 {
                     Name = i.Name,
                     Quantity = i.Quantity,
@@ -169,8 +169,13 @@ public class RecipeService : IRecipeService
 
             Steps = recipe.Steps
                 .OrderBy(s => s.StepNumber)
-                .Select(s => s.Description)
-                .ToList()
+                .Select(s => new RecipeStepResponse
+                {
+                    Id = s.Id,
+                    StepNumber = s.StepNumber,
+                    Description = s.Description,
+                    Image = s.Image
+                }).ToList()
         };
     }
     

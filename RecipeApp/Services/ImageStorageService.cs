@@ -54,24 +54,10 @@ public class ImageStorageService : IImageStorageService
         throw new ArgumentException("Неподдерживаемый тип файла.");
     }
     
-    public async Task<bool> DeleteImageAsync(
-        int recipeId,
-        int userId,
-        bool isAdmin)
+    public async Task DeleteAsync(
+        string imagePath)
     {
-        var recipe = await _recipeRepository.GetByIdAsync(recipeId);
-
-        if (recipe == null)
-            return false;
-
-        if (!isAdmin && recipe.UserId != userId)
-            return false;
-
-        recipe.Image = null;
-
-        await _recipeRepository.UpdateAsync(recipe);
-
-        return true;
+        FileInfo fileInfo = new FileInfo(imagePath);
+        if (fileInfo.Exists) fileInfo.Delete();
     }
-
 }

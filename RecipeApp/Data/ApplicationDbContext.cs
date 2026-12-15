@@ -11,7 +11,7 @@ public class ApplicationDbContext : DbContext
     }
     public DbSet<User> Users { get; set; }
     public DbSet<Recipe> Recipes { get; set; }
-    public DbSet<Category?> Categories { get; set; }
+    public DbSet<Category> Categories { get; set; }
     public DbSet<RecipeIngredient> RecipeIngredients { get; set; }
     public DbSet<RecipeStep> RecipeSteps { get; set; }
     public DbSet<Favorite> Favorites { get; set; }
@@ -30,23 +30,17 @@ public class ApplicationDbContext : DbContext
             .HasForeignKey(r => r.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
         
-        modelBuilder.Entity<Recipe>()
-            .HasOne(r => r.Category)
-            .WithMany(c => c.Recipes)
-            .HasForeignKey(r => r.CategoryId)
-            .OnDelete(DeleteBehavior.Restrict);
-        
         modelBuilder.Entity<RecipeIngredient>()
             .HasOne(r => r.Recipe)
             .WithMany(r => r.Ingredients)
             .HasForeignKey(r => r.RecipeId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
         
         modelBuilder.Entity<RecipeStep>()
             .HasOne(s => s.Recipe)
             .WithMany(r => r.Steps)
             .HasForeignKey(r => r.RecipeId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
         
         modelBuilder.Entity<Favorite>()
             .HasKey(f => new { f.UserId, f.RecipeId });
@@ -55,13 +49,13 @@ public class ApplicationDbContext : DbContext
             .HasOne(f => f.User)
             .WithMany(u => u.Favorites)
             .HasForeignKey(f => f.UserId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
         
         modelBuilder.Entity<Favorite>()
             .HasOne(f => f.Recipe)
             .WithMany(r => r.Favorites)
             .HasForeignKey(f => f.RecipeId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
         
         modelBuilder.Entity<RecipeIngredient>()
             .Property(i => i.Quantity)

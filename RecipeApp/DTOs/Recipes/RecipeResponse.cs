@@ -12,6 +12,7 @@ public class RecipeResponse
     public string AuthorName { get; set; } = string.Empty;
     public int AuthorId { get; set; }
     public string CategoryName { get; set; } = string.Empty;
-    public List<IngredientRequest> Ingredients { get; set; } = new();
-    public List<string> Steps { get; set; } = new();
+    public int CategoryId { get; set; }
+    public List<RecipeIngredientResponse> Ingredients { get; set; } = new();
+    public List<RecipeStepResponse> Steps { get; set; } = new();
 }
