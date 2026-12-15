@@ -25,7 +25,7 @@ public class AuthService : IAuthService
 
     public async Task<AuthResponse?> RegisterAsync(RegisterRequest request)
     {
-        string email = request.Email.ToLowerInvariant();
+        string email = request.Email.Trim().ToLowerInvariant();
         
         var existingUser = await _userRepository.GetByEmailAsync(email);
         if (existingUser != null) return null;
@@ -33,7 +33,7 @@ public class AuthService : IAuthService
         var user = new User
         {
             Email = email,
-            Name = request.Name,
+            Name = request.Name.Trim(),
             Role = "User"
         };
         
@@ -45,10 +45,11 @@ public class AuthService : IAuthService
 
     public async Task<AuthResponse?> LoginAsync(LoginRequest request)
     {
-        string email = request.Email.ToLowerInvariant();
+        string email = request.Email.Trim().ToLowerInvariant();
         
         var user = await _userRepository.GetByEmailAsync(email);
         if (user == null) return null;
+        if (user.IsBlocked) return null;
         
         var result = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password);
         if (result == PasswordVerificationResult.Failed) return null;
@@ -79,7 +80,7 @@ public class AuthService : IAuthService
             issuer: _configuration["Jwt:Issuer"],
             audience: _configuration["Jwt:Audience"],
             claims: claims,
-            expires: DateTime.Now.AddHours(3),
+            expires: DateTime.UtcNow.AddHours(3),
             signingCredentials: credentials
         );
         return new AuthResponse
