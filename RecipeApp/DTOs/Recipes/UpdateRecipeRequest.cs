@@ -20,8 +20,10 @@ public class UpdateRecipeRequest
 
     [Required]
     public int CategoryId { get; set; }
+    
+    public IFormFile? Image { get; set; }
 
     public List<IngredientRequest> Ingredients { get; set; } = new();
 
-    public List<string> Steps { get; set; } = new();
+    public List<RecipeStepUpdateRequest> Steps { get; set; } = new();
 }

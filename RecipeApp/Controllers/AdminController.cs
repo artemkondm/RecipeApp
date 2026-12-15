@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RecipeApp.DTOs.Admin;
+using RecipeApp.DTOs.Recipes;
 using RecipeApp.Services.Interfaces;
 
 namespace RecipeApp.Controllers;
@@ -141,6 +142,27 @@ public class AdminController : ControllerBase
         catch (KeyNotFoundException ex)
         {
             return NotFound(new { message = ex.Message });
+        }
+    }
+    
+    [HttpPut("recipes/{id:int}")]
+    [Consumes("multipart/form-data")]
+    public async Task<IActionResult> UpdateRecipe(
+        int id,
+        [FromForm] UpdateRecipeRequest request)
+    {
+        try
+        {
+            var recipe = await _adminService.UpdateRecipeAsync(id, request);
+
+            if (recipe == null)
+                return NotFound(new { message = "Рецепт не найден." });
+
+            return Ok(recipe);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
         }
     }
 }

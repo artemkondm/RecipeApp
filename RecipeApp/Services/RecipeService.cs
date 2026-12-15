@@ -88,49 +88,98 @@ public class RecipeService : IRecipeService
         int id,
         UpdateRecipeRequest request)
     {
-        var recipe = await _recipeRepository.GetByIdAsync(id);
+    var recipe = await _recipeRepository.GetByIdAsync(id);
+    if (recipe == null)
+        return null;
 
-        if (recipe == null)
-            return null;
+    var category = await _categoryRepository.GetByIdAsync(
+        request.CategoryId);
+    if (category == null)
+        throw new ArgumentException("Category not found.");
 
-        var category = await _categoryRepository.GetByIdAsync(
-            request.CategoryId);
+    recipe.Title = request.Title.Trim();
+    recipe.Description = request.Description.Trim();
+    recipe.CookingTime = request.CookingTime;
+    recipe.Servings = request.Servings;
+    recipe.CategoryId = request.CategoryId;
+    
+    if (request.Image != null)
+    {
+        var oldImage = recipe.Image;
 
-        if (category == null)
-            throw new ArgumentException("Category not found.");
+        recipe.Image = await _imageStorageService.SaveAsync(request.Image);
 
-        recipe.Title = request.Title.Trim();
-        recipe.Description = request.Description.Trim();
-        recipe.CookingTime = request.CookingTime;
-        recipe.Servings = request.Servings;
-        recipe.CategoryId = request.CategoryId;
+        if (oldImage != null)
+            await _imageStorageService.DeleteAsync(oldImage);
+    }
+    
+    recipe.Ingredients.Clear();
 
-        recipe.Ingredients.Clear();
-
-        foreach (var ingredient in request.Ingredients)
+    foreach (var ingredient in request.Ingredients)
+    {
+        recipe.Ingredients.Add(new RecipeIngredient
         {
-            recipe.Ingredients.Add(new RecipeIngredient
-            {
-                Name = ingredient.Name.Trim(),
-                Quantity = ingredient.Quantity,
-                Unit = ingredient.Unit.Trim()
-            });
+            Name = ingredient.Name.Trim(),
+            Quantity = ingredient.Quantity,
+            Unit = ingredient.Unit.Trim()
+        });
+    }
+    
+    var oldSteps = recipe.Steps.ToList();
+    var updatedSteps = new List<RecipeStep>();
+
+    for (int i = 0; i < request.Steps.Count; i++)
+    {
+        var stepRequest = request.Steps[i];
+
+        RecipeStep? existingStep = null;
+        if (stepRequest.Id.HasValue)
+        {
+            existingStep = oldSteps.FirstOrDefault(
+                s => s.Id == stepRequest.Id.Value);
+
+            if (existingStep == null)
+                throw new ArgumentException("Invalid step ID.");
         }
 
-        recipe.Steps.Clear();
+        string? imagePath = existingStep?.Image;
 
-        for (int i = 0; i < request.Steps.Count; i++)
+        if (stepRequest.Image != null)
         {
-            recipe.Steps.Add(new RecipeStep
-            {
-                Description = request.Steps[i].Trim(),
-                StepNumber = i + 1
-            });
+            imagePath = await _imageStorageService.SaveAsync(
+                stepRequest.Image);
         }
 
-        await _recipeRepository.UpdateAsync(recipe);
+        var updatedStep = new RecipeStep
+        {
+            Id = existingStep?.Id ?? 0,
+            RecipeId = recipe.Id,
+            Description = stepRequest.Description.Trim(),
+            StepNumber = i + 1,
+            Image = imagePath
+        };
 
-        return MapToResponse(recipe);
+        updatedSteps.Add(updatedStep);
+    }
+
+    var removedSteps = oldSteps
+        .Where(old => updatedSteps.All(updated => updated.Id != old.Id))
+        .ToList();
+
+    foreach (var removedStep in removedSteps)
+    {
+        if (removedStep.Image != null)
+            await _imageStorageService.DeleteAsync(removedStep.Image);
+    }
+
+    foreach (var oldStep in oldSteps)
+        recipe.Steps.Remove(oldStep);
+
+    foreach (var updatedStep in updatedSteps)
+        recipe.Steps.Add(updatedStep);
+
+    await _recipeRepository.UpdateAsync(recipe);
+    return MapToResponse(recipe);
     }
 
     public async Task<bool> DeleteAsync(int id)

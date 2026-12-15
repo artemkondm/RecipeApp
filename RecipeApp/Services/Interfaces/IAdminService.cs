@@ -12,4 +12,5 @@ public interface IAdminService
     Task DeleteUserAsync(int id, int currentUserId);
     Task<List<RecipeResponse>> GetRecipesAsync();
     Task DeleteRecipeAsync(int id);
+    Task<RecipeResponse?> UpdateRecipeAsync(int id, UpdateRecipeRequest request);
 }

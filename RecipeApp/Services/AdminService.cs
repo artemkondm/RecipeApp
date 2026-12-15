@@ -10,15 +10,18 @@ public class AdminService : IAdminService
     private readonly IUserRepository _userRepository;
     private readonly IRecipeRepository _recipeRepository;
     private readonly IImageStorageService _imageStorageService;
+    private readonly IRecipeService _recipeService;
 
     public AdminService(
         IUserRepository userRepository,
         IRecipeRepository recipeRepository,
-        IImageStorageService imageStorageService)
+        IImageStorageService imageStorageService,
+        IRecipeService recipeService)
     {
         _userRepository = userRepository;
         _recipeRepository = recipeRepository;
         _imageStorageService = imageStorageService;
+        _recipeService = recipeService;
     }
 
     public async Task<List<AdminUserResponse>> GetUsersAsync()
@@ -151,5 +154,10 @@ public class AdminService : IAdminService
 
         foreach (var imagePath in imagePaths)
             await _imageStorageService.DeleteAsync(imagePath);
+    }
+    
+    public async Task<RecipeResponse?> UpdateRecipeAsync(int id, UpdateRecipeRequest request)
+    {
+        return await _recipeService.UpdateAsync(id, request);
     }
 }

@@ -77,9 +77,7 @@ public class RecipesController : ControllerBase
             User.FindFirstValue(ClaimTypes.NameIdentifier)!
         );
 
-        bool isAdmin = User.IsInRole("Admin");
-
-        if (!isAdmin && existingRecipe.AuthorName != User.Identity?.Name)
+        if (existingRecipe.AuthorId != userId)
             return Forbid();
 
         try
@@ -105,10 +103,12 @@ public class RecipesController : ControllerBase
 
         if (recipe == null)
             return NotFound();
-
-        bool isAdmin = User.IsInRole("Admin");
-
-        if (!isAdmin && recipe.AuthorName != User.Identity?.Name)
+        
+        var userId = int.Parse(
+            User.FindFirstValue(ClaimTypes.NameIdentifier)!
+        );
+        
+        if (recipe.AuthorId != userId)
             return Forbid();
 
         await _recipeService.DeleteAsync(id);
