@@ -45,7 +45,7 @@ public class RecipeRepository : IRecipeRepository
             .Include(r => r.Ingredients)
             .Include(r => r.Steps)
             .Include(r => r.Favorites)
-            .FirstOrDefaultAsync();
+            .FirstOrDefaultAsync(r => r.Id == id);
     }
     
     public async Task AddAsync(Recipe recipe)

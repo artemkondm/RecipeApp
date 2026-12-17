@@ -190,6 +190,7 @@ public class RecipeService : IRecipeService
             return false;
 
         await _recipeRepository.DeleteAsync(recipe);
+        if (recipe.Image != null) _imageStorageService.DeleteAsync(recipe.Image);
 
         return true;
     }
@@ -207,6 +208,8 @@ public class RecipeService : IRecipeService
             DateCreated = recipe.DateCreated,
             AuthorName = recipe.User.Name,
             CategoryName = recipe.Category.Name,
+            AuthorId = recipe.UserId,
+            CategoryId = recipe.CategoryId,
 
             Ingredients = recipe.Ingredients.Select(i =>
                 new RecipeIngredientResponse()
